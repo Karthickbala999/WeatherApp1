@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp - Accurate Weather Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>WeatherApp</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#" class="btn-primary">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Stay Ahead of the
+                    <span class="gradient-text">Weather</span>
+                </h1>
+                <p class="hero-description">
+                    Get real-time weather forecasts, detailed conditions, and alerts 
+                    for any location worldwide. Never be caught unprepared again.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-large">Start Free</a>
+                    <a href="#features" class="btn btn-large btn-secondary">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10M+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Cities Covered</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="weather-card">
+                    <div class="search-container">
+                        <input type="text" id="cityInput" class="city-input" placeholder="Search city...">
+                        <button id="searchBtn" class="search-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 21L16.65 16.65" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button id="locationBtn" class="location-btn" title="Use current location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.45811 12C2.05354 12 1.70003 12.2476 1.62188 12.6442C1.36982 13.8851 1.36982 15.1149 1.62188 16.3558C1.70003 16.7524 2.05354 17 2.45811 17H2.5C2.77614 17 3 17.2239 3 17.5V18.5C3 18.7761 3.22386 19 3.5 19H4.5C4.77614 19 5 18.7761 5 18.5V18C5 14.6863 7.68629 12 11 12H13C16.3137 12 19 14.6863 19 18V18.5C19 18.7761 19.2239 19 19.5 19H20.5C20.7761 19 21 18.7761 21 18.5V17.5C21 17.2239 20.7761 17 20.5 17H20.5419C20.9465 17 21.3 16.7524 21.3781 16.3558C21.6302 15.1149 21.6302 13.8851 21.3781 12.6442C21.3 12.2476 20.9465 12 20.5419 12H20.5C20.2239 12 20 11.7761 20 11.5V10.5C20 10.2239 19.7761 10 19.5 10H18.5C18.2239 10 18 10.2239 18 10.5V11C18 14.3137 15.3137 17 12 17H11C7.68629 17 5 14.3137 5 11V10.5C5 10.2239 4.77614 10 4.5 10H3.5C3.22386 10 3 10.2239 3 10.5V11.5C3 11.7761 3.22386 12 3.5 12H4.45811H2.45811Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="errorMessage" class="error-message"></div>
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <span>Loading weather data...</span>
+                    </div>
+                    <div id="weatherContent" style="display: none;">
+                        <div class="weather-header">
+                            <div class="location">
+                                <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span id="locationName">Loading...</span>
+                            </div>
+                            <div class="weather-time" id="currentTime">Today</div>
+                        </div>
+                        <div class="weather-main">
+                            <div class="weather-icon" id="weatherIcon">
+                                <!-- Weather icon will be inserted here -->
+                            </div>
+                            <div class="weather-info">
+                                <div class="temperature" id="temperature">--°F</div>
+                                <div class="condition" id="condition">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="detail-info">
+                                    <span class="detail-value" id="humidity">--%</span>
+                                    <span class="detail-label">Humidity</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 8C2.44772 8 2 8.44772 2 9V15C2 15.5523 2.44772 16 3 16H21C21.5523 16 22 15.5523 22 15V9C22 8.44772 21.5523 8 21 8H3Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 12L11 15L15 11" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="detail-info">
+                                    <span class="detail-value" id="windSpeed">-- mph</span>
+                                    <span class="detail-label">Wind Speed</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 3V1M6.34311 6.34311L5 5M17.6569 6.34311L19 5M6.34311 17.6569L5 19M17.6569 17.6569L19 19M21 11H23M1 11H3M12 21V23M16.95 7.05001C19.327 9.42701 19.327 13.283 16.95 15.66C14.573 18.037 10.717 18.037 8.34002 15.66C5.96302 13.283 5.96302 9.427 8.34002 7.05001C10.717 4.67301 14.573 4.67301 16.95 7.05001Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="detail-info">
+                                    <span class="detail-value" id="feelsLike">--°F</span>
+                                    <span class="detail-label">Feels Like</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose WeatherApp?</h2>
+                <p class="section-description">Everything you need for accurate weather forecasting</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 6V12L16 14" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Real-Time Updates</h3>
+                    <p class="feature-description">Get instant weather updates every 10 minutes with our advanced weather API integration.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Global Coverage</h3>
+                    <p class="feature-description">Access weather data for over 50,000 cities worldwide with pinpoint accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12L11 14L15 10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Accurate Forecasts</h3>
+                    <p class="feature-description">Powered by advanced meteorological models ensuring 95% accuracy in predictions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 2V4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 20V22" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.92993 4.92993L6.34315 6.34315" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17.6569 17.6569L19.0701 19.0701" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12H4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 12H22" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.34315 17.6569L4.92993 19.0701" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.0701 4.92993L17.6569 6.34315" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Detailed Reports</h3>
+                    <p class="feature-description">Comprehensive weather data including humidity, wind speed, pressure, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Location-Based</h3>
+                    <p class="feature-description">Automatic location detection or search for any city with our smart search feature.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 8V16" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 12H16" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Weather Alerts</h3>
+                    <p class="feature-description">Receive immediate notifications for severe weather conditions in your area.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">Get weather information in three simple steps</p>
+            </div>
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Enter Location</h3>
+                        <p class="step-description">Type in any city name or use your current location with one click.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Get Instant Data</h3>
+                        <p class="step-description">View comprehensive weather information for your selected location instantly.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Plan Ahead</h3>
+                        <p class="step-description">Access extended forecasts and plan your activities with confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Get Started?</h2>
+                <p class="cta-description">Join millions of users who trust WeatherApp for accurate weather forecasts</p>
+                <a href="#" class="btn btn-large btn-white">Try It Now - Free</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>WeatherApp</span>
+                    </div>
+                    <p class="footer-description">Accurate weather forecasts for your daily life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WeatherApp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
